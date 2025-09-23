@@ -28,6 +28,12 @@ botaoNao.addEventListener('touchstart', (e) => {
   e.preventDefault();
   moverBotao();
 }, {passive: false});
+js
+botaoNao.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  moverBotao();
+});
+
 botaoNao.addEventListener('click', (e) => {
   e.preventDefault();
   moverBotao();
