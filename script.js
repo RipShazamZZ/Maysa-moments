@@ -1,4 +1,3 @@
-js
 const botaoNao = document.getElementById('nao');
 
 const move = () => {
