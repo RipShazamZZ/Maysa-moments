@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para maysa</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: #f8c007; /* Indigo color for the text */
+      background-color: #b30c5f; /* Lavender color for the background */
+      text-align: center;
+      margin-top: 20%;
+      background-color: #e90582;
+    }
+    h1 {
+      font-family: 'Cursive', sans-serif;
+    }
+    .button-container {
+      margin-top: 20px;
+    }
+    .button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #nao {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <h1>Presentes se compram, mémorias, a gente constroi.</h1>
+  <h1>Está pronta?</h1>
+  <div class="button-container">
+    <button class="button" id="sim" onclick="abrirLink()">Sim</button>
+    <button class="button" id="nao" onmouseover="moverBotao()">Não</button>
+  </div>
+  <script>
+    function abrirLink() {
+      window.open('https://www.canva.com/design/DAGzp_OjxMA/x55MeMC0iEudZRJdWMjkfg/edit?utm_content=DAGzp_OjxMA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton', '_blank');
+    }
+
+    function moverBotao() {
+      const botaoNao = document.getElementById('nao');
+      const larguraJanela = window.innerWidth;
+      const alturaJanela = window.innerHeight;
+      const novaPosicaoX = Math.random() * (larguraJanela - botaoNao.offsetWidth);
+      const novaPosicaoY = Math.random() * (alturaJanela - botaoNao.offsetHeight);
+      botaoNao.style.left = ${novaPosicaoX}px;
+      botaoNao.style.top = ${novaPosicaoY}px;
+    }
+  </script>
+</body>
+</html>
