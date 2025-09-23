@@ -11,26 +11,23 @@
       background-color: #e90582;
       text-align: center;
       margin: 0;
-      padding-top: 12vh; /* alinhamento vertical mais previsível */
+      padding-top: 12vh;
       box-sizing: border-box;
     }
-
     h1 {
       font-family: 'Cursive', sans-serif;
       margin: 8px 16px;
     }
-
     .button-container {
       margin-top: 20px;
-      position: relative; /* importante: faz os absolutos se moverem dentro do container */
+      position: relative;
       width: 100%;
-      height: 140px; /* área onde o botão 'Não' pode pular */
+      height: 140px;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 16px;
     }
-
     .button {
       padding: 10px 20px;
       font-size: 16px;
@@ -41,17 +38,14 @@
       color: #b30c5f;
       box-shadow: 0 4px 8px rgba(0,0,0,0.15);
     }
-
     #nao {
       position: absolute;
-      left: 60%; /* posição inicial */
+      left: 60%;
       top: 50%;
       transform: translate(-50%,-50%);
       transition: left 0.15s ease, top 0.15s ease;
       background: #ffdddd;
     }
-
-    /* responsividade: se a tela for pequena, aumente a área para pular */
     @media (max-width: 480px) {
       .button-container { height: 220px; }
       #nao { left: 70%; }
@@ -68,51 +62,38 @@
   </div>
 
   <script>
-    // ------- configuração -------
     const LINK_CANVA = 'https://www.canva.com/design/DAGzp_OjxMA/x55MeMC0iEudZRJdWMjkfg/edit?utm_content=DAGzp_OjxMA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton';
 
-    // elementos
     const botaoSim = document.getElementById('sim');
     const botaoNao = document.getElementById('nao');
     const container = document.getElementById('container');
 
-    // abre link em nova aba — acionado por clique (gesture) para evitar bloqueio de pop-up
     botaoSim.addEventListener('click', () => {
       window.open(LINK_CANVA, '_blank');
     });
 
-    // função que move o botão "Não" para posição aleatória dentro do container
     function moverBotao() {
       const contRect = container.getBoundingClientRect();
       const btnW = botaoNao.offsetWidth;
       const btnH = botaoNao.offsetHeight;
-
-      // limites dentro do container (mantém o botão visível)
       const minX = 0;
-      const maxX = contRect.width - btnW;
+      const maxX = Math.max(0, contRect.width - btnW);
       const minY = 0;
-      const maxY = contRect.height - btnH;
-
+      const maxY = Math.max(0, contRect.height - btnH);
       const novaX = Math.random() * (maxX - minX) + minX;
       const novaY = Math.random() * (maxY - minY) + minY;
-
-      // aplica em relação ao container (position: absolute dentro do container)
       botaoNao.style.left = ${novaX + btnW/2}px;
       botaoNao.style.top  = ${novaY + btnH/2}px;
       botaoNao.style.transform = 'translate(-50%,-50%)';
     }
 
-    // eventos: mouseover / pointerenter / touchstart para cobrir desktop e mobile
+    // cobre mouse, toque e outros dispositivos
     botaoNao.addEventListener('pointerenter', moverBotao);
     botaoNao.addEventListener('touchstart', (e) => {
-      // evita duplo comportamento em alguns dispositivos
       e.preventDefault();
       moverBotao();
     }, {passive: false});
-
-    // opcional: se quiser que o botão pule também quando o usuário tentar clicar com mouse
     botaoNao.addEventListener('click', (e) => {
-      // evitar que o click "pegue" o botão antes dele pular
       e.preventDefault();
       moverBotao();
     });
