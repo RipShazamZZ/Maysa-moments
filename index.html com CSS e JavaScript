@@ -87,7 +87,6 @@
       botaoNao.style.transform = 'translate(-50%,-50%)';
     }
 
-    // cobre mouse, toque e outros dispositivos
     botaoNao.addEventListener('pointerenter', moverBotao);
     botaoNao.addEventListener('touchstart', (e) => {
       e.preventDefault();
