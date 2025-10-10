@@ -52,4 +52,12 @@ nao.addEventListener('mouseover', () => {
   nao.style.position = 'absolute';
   nao.style.left = `${x}px`;
   nao.style.top = `${y}px`;
+  // Controla volume suave e início automático
+const music = document.getElementById('bgMusic');
+music.volume = 0.3; // volume de 0 a 1
+
+// tenta tocar a música automaticamente (alguns navegadores pedem interação)
+document.addEventListener('click', () => {
+  music.play().catch(() => {});
+}, { once: true });
 });
