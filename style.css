@@ -34,8 +34,8 @@ body {
   max-width: 90%;
 }
 
-/* Texto animado */
-  h1 {
+/* Texto animado com brilho néon */
+h1 {
   font-weight: 400;
   margin-bottom: 10px;
   color: #d9a3ff; /* roxo claro principal */
@@ -44,7 +44,10 @@ body {
     0 0 10px #a23cff,
     0 0 20px #892cff,
     0 0 30px #892cff;
-    @keyframes glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
   0%, 100% {
     text-shadow:
       0 0 5px #c26cff,
@@ -61,11 +64,7 @@ body {
   }
 }
 
-h1 {
-  animation: glow 3s ease-in-out infinite;
-}
-  }
-
+/* Animação de entrada suave */
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
