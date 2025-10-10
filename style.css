@@ -35,10 +35,36 @@ body {
 }
 
 /* Texto animado */
-h1 {
+  h1 {
   font-weight: 400;
   margin-bottom: 10px;
+  color: #d9a3ff; /* roxo claro principal */
+  text-shadow:
+    0 0 5px #c26cff,
+    0 0 10px #a23cff,
+    0 0 20px #892cff,
+    0 0 30px #892cff;
+    @keyframes glow {
+  0%, 100% {
+    text-shadow:
+      0 0 5px #c26cff,
+      0 0 10px #a23cff,
+      0 0 20px #892cff,
+      0 0 30px #892cff;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #e2b8ff,
+      0 0 20px #d68cff,
+      0 0 40px #b76cff,
+      0 0 60px #9b4cff;
+  }
 }
+
+h1 {
+  animation: glow 3s ease-in-out infinite;
+}
+  }
 
 .fade-in {
   opacity: 0;
