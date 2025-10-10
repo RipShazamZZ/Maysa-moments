@@ -38,29 +38,32 @@ body {
 h1 {
   font-weight: 400;
   margin-bottom: 10px;
-  color: #d9a3ff; /* roxo claro principal */
+  color: #d9a3ff;
   text-shadow:
-    0 0 5px #c26cff,
-    0 0 10px #a23cff,
-    0 0 20px #892cff,
-    0 0 30px #892cff;
+    0 0 5px #ffb3ff,
+    0 0 10px #e05cff,
+    0 0 20px #b300ff,
+    0 0 40px #a000ff,
+    0 0 80px #7000ff;
   animation: glow 3s ease-in-out infinite;
 }
 
 @keyframes glow {
   0%, 100% {
     text-shadow:
-      0 0 5px #c26cff,
-      0 0 10px #a23cff,
-      0 0 20px #892cff,
-      0 0 30px #892cff;
+      0 0 5px #ffb3ff,
+      0 0 10px #e05cff,
+      0 0 20px #b300ff,
+      0 0 40px #a000ff,
+      0 0 80px #7000ff;
   }
   50% {
     text-shadow:
-      0 0 10px #e2b8ff,
-      0 0 20px #d68cff,
-      0 0 40px #b76cff,
-      0 0 60px #9b4cff;
+      0 0 10px #ffccff,
+      0 0 20px #e580ff,
+      0 0 40px #cc00ff,
+      0 0 80px #9900ff,
+      0 0 120px #6600ff;
   }
 }
 
