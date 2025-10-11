@@ -4,13 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Para Maysa</title>
+
+  <!-- Fonte cursiva do Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Aplica a fonte cursiva aos títulos */
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px; /* ajuste conforme preferir */
+      color: #fff; /* cor do texto, opcional */
+      text-align: center;
+    }
+
+    body {
+      background-color: #000; /* exemplo, caso queira contraste com as estrelas */
+    }
+  </style>
 </head>
 <body>
   <canvas id="stars"></canvas>
 
   <div class="content">
-    <h1 class="fade-in">Da vida, você não leva coisas — leva lembranças, momentos e sentimentos que marcam o coração. Que o seu novo ano seja repleto de memórias lindas e motivos para sorrir. Feliz aniversário, Maysa! 🎉💫.</h1>
+    <h1 class="fade-in">Da vida, você não leva coisas — leva lembranças, momentos e sentimentos que marcam o coração. Que o seu novo ano seja repleto de memórias lindas e motivos para sorrir. Feliz aniversário, Maysa! 🎉💫</h1>
     <h1 class="fade-in delay">Está pronta?</h1>
 
     <div class="button-container" id="container">
@@ -23,7 +41,7 @@
 
   <script src="script.js"></script>
   <audio id="bgMusic" autoplay loop>
-  <source src="https://cdn.pixabay.com/download/audio/2023/01/04/audio_4385a31e59.mp3?filename=soft-piano-131186.mp3" type="audio/mpeg">
+    <source src="https://cdn.pixabay.com/download/audio/2023/01/04/audio_4385a31e59.mp3?filename=soft-piano-131186.mp3" type="audio/mpeg">
   </audio>
 </body>
 </html>
