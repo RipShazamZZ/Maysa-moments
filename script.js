@@ -196,4 +196,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { once: true });
   }
 
-}); // fim DOMContentLoaded
+}); 
+// === Botão “Sim 💜” que abre o link ===
+const sim = document.getElementById('sim');
+if (sim) {
+  sim.addEventListener('click', (event) => {
+    event.preventDefault(); // evita conflito com <a>
+    window.open(
+      "https://www.canva.com/design/DAGzp_OjxMA/x55MeMC0iEudZRJdWMjkfg/edit?utm_content=DAGzp_OjxMA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
+      "_blank" // abre em nova aba
+    );
+  });
+}// fim DOMContentLoaded
