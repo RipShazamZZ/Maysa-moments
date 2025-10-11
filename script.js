@@ -1,13 +1,35 @@
-// Cria o fundo de estrelas cintilantes em movimento
 const canvas = document.getElementById('stars');
 const ctx = canvas.getContext('2d');
-let stars = [];
+let stars = [], photos = [];
 let w, h;
+
+// 🖼️ Suas imagens (substitua pelos nomes/links reais)
+const imageSources = [
+  "img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg", "img5.jpg",
+  "img6.jpg", "img7.jpg", "img8.jpg", "img9.jpg", "img10.jpg"
+];
+
+const loadedImages = [];
+
+function preloadImages(callback) {
+  let loaded = 0;
+  for (let src of imageSources) {
+    const img = new Image();
+    img.src = src;
+    img.onload = () => {
+      loadedImages.push(img);
+      loaded++;
+      if (loaded === imageSources.length) callback();
+    };
+  }
+}
 
 function resize() {
   w = canvas.width = window.innerWidth;
   h = canvas.height = window.innerHeight;
   stars = [];
+  photos = [];
+
   for (let i = 0; i < 150; i++) {
     stars.push({
       x: Math.random() * w,
@@ -17,9 +39,20 @@ function resize() {
       alpha: Math.random()
     });
   }
+
+  for (let i = 0; i < loadedImages.length; i++) {
+    photos.push({
+      img: loadedImages[i],
+      x: Math.random() * w,
+      y: h + Math.random() * h,
+      size: 100 + Math.random() * 50,
+      speed: 0.2 + Math.random() * 0.3,
+      opacity: 0.8
+    });
+  }
 }
 
-function drawStars() {
+function drawScene() {
   ctx.clearRect(0, 0, w, h);
   const gradient = ctx.createLinearGradient(0, 0, w, h);
   gradient.addColorStop(0, '#3a006a');
@@ -37,14 +70,21 @@ function drawStars() {
     star.alpha = 0.5 + 0.5 * Math.sin(Date.now() * 0.002 + star.x);
   }
 
-  requestAnimationFrame(drawStars);
+  for (const photo of photos) {
+    ctx.globalAlpha = photo.opacity;
+    ctx.drawImage(photo.img, photo.x, photo.y, photo.size, photo.size);
+    ctx.globalAlpha = 1.0;
+    photo.y -= photo.speed;
+    if (photo.y + photo.size < 0) {
+      photo.y = h + Math.random() * h;
+      photo.x = Math.random() * w;
+    }
+  }
+
+  requestAnimationFrame(drawScene);
 }
 
-window.addEventListener('resize', resize);
-resize();
-drawStars();
-
-// Botão "não" que foge
+// Botão “não” que foge
 const nao = document.getElementById('nao');
 nao.addEventListener('mouseover', () => {
   const x = Math.random() * (window.innerWidth - 120);
@@ -52,12 +92,18 @@ nao.addEventListener('mouseover', () => {
   nao.style.position = 'absolute';
   nao.style.left = `${x}px`;
   nao.style.top = `${y}px`;
-  // Controla volume suave e início automático
-const music = document.getElementById('bgMusic');
-music.volume = 0.3; // volume de 0 a 1
+});
 
-// tenta tocar a música automaticamente (alguns navegadores pedem interação)
+// Música de fundo
+const music = document.getElementById('bgMusic');
+music.volume = 0.3;
 document.addEventListener('click', () => {
   music.play().catch(() => {});
 }, { once: true });
+
+// Inicia tudo
+preloadImages(() => {
+  resize();
+  drawScene();
 });
+window.addEventListener('resize', resize);
