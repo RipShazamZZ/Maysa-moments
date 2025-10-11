@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Troque/confirme aqui os caminhos das suas imagens ---
   const imageSources = [
-    "img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg", "img5.jpg",
-    "img6.jpg", "img7.jpg", "img8.jpg", "img9.jpg", "img10.jpg"
+    "Img1.jpg", "Img2.jpg", "Img3.jpg", "Img4.jpg", "Img5.jpg",
+    "Img6.jpg", "Img7.jpg", "Img8.jpg", "Img9.jpg", "Img10.jpg"
     // Ou links absolutos: "https://i.imgur.com/abc.jpg"
   ];
 
