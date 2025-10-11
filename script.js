@@ -197,14 +197,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 }); 
-// === Botão “Sim 💜” que abre o link ===
+// === Botão “Sim 💜” que abre o link do Canva ===
 const sim = document.getElementById('sim');
 if (sim) {
-  sim.addEventListener('click', (event) => {
-    event.preventDefault(); // evita conflito com <a>
+  sim.addEventListener('click', () => {
     window.open(
       "https://www.canva.com/design/DAGzp_OjxMA/x55MeMC0iEudZRJdWMjkfg/edit?utm_content=DAGzp_OjxMA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
       "_blank" // abre em nova aba
     );
   });
-}// fim DOMContentLoaded
+}
