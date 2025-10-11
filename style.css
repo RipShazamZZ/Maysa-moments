@@ -1,4 +1,4 @@
-/* Reset geral */
+m/* Reset */
 * {
   margin: 0;
   padding: 0;
@@ -19,7 +19,7 @@ body {
   position: relative;
 }
 
-/* Fundo de estrelas via canvas */
+/* Fundo de estrelas */
 #stars {
   position: absolute;
   top: 0;
@@ -36,11 +36,13 @@ body {
   max-width: 90%;
 }
 
-/* Texto animado com brilho néon */
+/* Títulos com brilho */
 h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 30px;
   font-weight: 400;
   margin-bottom: 10px;
-  color: #f6d0ff; /* tom mais claro do texto */
+  color: #f6d0ff;
   text-transform: uppercase;
   letter-spacing: 2px;
   text-shadow:
@@ -53,35 +55,17 @@ h1 {
   animation: glow 2.5s ease-in-out infinite alternate, flicker 3s infinite;
 }
 
-/* Animação de brilho néon */
+/* Animações */
 @keyframes glow {
-  0% {
-    text-shadow:
-      0 0 8px #ffb3ff,
-      0 0 16px #e05cff,
-      0 0 32px #b300ff,
-      0 0 60px #a000ff,
-      0 0 100px #7000ff,
-      0 0 150px #5000ff;
-  }
-  100% {
-    text-shadow:
-      0 0 15px #ffd4ff,
-      0 0 30px #f780ff,
-      0 0 60px #d000ff,
-      0 0 120px #a000ff,
-      0 0 200px #8000ff,
-      0 0 250px #5000ff;
-  }
+  0% { text-shadow: 0 0 8px #ffb3ff, 0 0 16px #e05cff, 0 0 32px #b300ff; }
+  100% { text-shadow: 0 0 15px #ffd4ff, 0 0 30px #f780ff, 0 0 60px #d000ff; }
 }
 
-/* Efeito de piscar suave */
 @keyframes flicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: 0.6; }
+  0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; }
+  20%,24%,55% { opacity: 0.6; }
 }
 
-/* Animação de entrada suave */
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
