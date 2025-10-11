@@ -1,25 +1,30 @@
 const canvas = document.getElementById('stars');
 const ctx = canvas.getContext('2d');
-let stars = [], photos = [];
+
+let stars = [];
+let images = [];
 let w, h;
 
-// 🖼️ Suas imagens (substitua pelos nomes/links reais)
+// === Imagens que vão subir ===
 const imageSources = [
   "img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg", "img5.jpg",
   "img6.jpg", "img7.jpg", "img8.jpg", "img9.jpg", "img10.jpg"
 ];
 
-const loadedImages = [];
-
-function preloadImages(callback) {
-  let loaded = 0;
-  for (let src of imageSources) {
+// Carregar imagens
+function loadImages() {
+  for (const src of imageSources) {
     const img = new Image();
     img.src = src;
     img.onload = () => {
-      loadedImages.push(img);
-      loaded++;
-      if (loaded === imageSources.length) callback();
+      images.push({
+        img,
+        x: Math.random() * w,
+        y: h + Math.random() * h, // começam fora da tela
+        speed: Math.random() * 0.5 + 0.2,
+        size: 80 + Math.random() * 40,
+        opacity: Math.random() * 0.7 + 0.3
+      });
     };
   }
 }
@@ -28,8 +33,6 @@ function resize() {
   w = canvas.width = window.innerWidth;
   h = canvas.height = window.innerHeight;
   stars = [];
-  photos = [];
-
   for (let i = 0; i < 150; i++) {
     stars.push({
       x: Math.random() * w,
@@ -39,27 +42,17 @@ function resize() {
       alpha: Math.random()
     });
   }
-
-  for (let i = 0; i < loadedImages.length; i++) {
-    photos.push({
-      img: loadedImages[i],
-      x: Math.random() * w,
-      y: h + Math.random() * h,
-      size: 100 + Math.random() * 50,
-      speed: 0.2 + Math.random() * 0.3,
-      opacity: 0.8
-    });
-  }
 }
 
-function drawScene() {
-  ctx.clearRect(0, 0, w, h);
+function drawStars() {
+  // Fundo
   const gradient = ctx.createLinearGradient(0, 0, w, h);
   gradient.addColorStop(0, '#3a006a');
   gradient.addColorStop(1, '#140028');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, w, h);
 
+  // Desenhar estrelas
   for (const star of stars) {
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
@@ -69,22 +62,35 @@ function drawScene() {
     if (star.y < 0) star.y = h;
     star.alpha = 0.5 + 0.5 * Math.sin(Date.now() * 0.002 + star.x);
   }
-
-  for (const photo of photos) {
-    ctx.globalAlpha = photo.opacity;
-    ctx.drawImage(photo.img, photo.x, photo.y, photo.size, photo.size);
-    ctx.globalAlpha = 1.0;
-    photo.y -= photo.speed;
-    if (photo.y + photo.size < 0) {
-      photo.y = h + Math.random() * h;
-      photo.x = Math.random() * w;
-    }
-  }
-
-  requestAnimationFrame(drawScene);
 }
 
-// Botão “não” que foge
+function drawImages() {
+  for (const item of images) {
+    ctx.globalAlpha = item.opacity;
+    ctx.drawImage(item.img, item.x, item.y, item.size, item.size);
+    ctx.globalAlpha = 1.0;
+
+    item.y -= item.speed;
+    if (item.y + item.size < 0) {
+      item.y = h + Math.random() * h;
+      item.x = Math.random() * w;
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, w, h);
+  drawStars();
+  drawImages();
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', resize);
+resize();
+loadImages();
+animate();
+
+// === Botão “não” que foge ===
 const nao = document.getElementById('nao');
 nao.addEventListener('mouseover', () => {
   const x = Math.random() * (window.innerWidth - 120);
@@ -94,16 +100,9 @@ nao.addEventListener('mouseover', () => {
   nao.style.top = `${y}px`;
 });
 
-// Música de fundo
+// === Música de fundo ===
 const music = document.getElementById('bgMusic');
 music.volume = 0.3;
 document.addEventListener('click', () => {
   music.play().catch(() => {});
 }, { once: true });
-
-// Inicia tudo
-preloadImages(() => {
-  resize();
-  drawScene();
-});
-window.addEventListener('resize', resize);
