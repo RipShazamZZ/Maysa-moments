@@ -6,60 +6,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let w = 0, h = 0;
   let stars = [];
-  let items = []; // items desenhados (imagens carregadas)
+  let items = [];
   const MIN_STARS = 140;
 
-  // --- Troque/confirme aqui os caminhos das suas imagens ---
+  // --- Caminhos das imagens ---
   const imageSources = [
     "Img1.jpg", "Img2.jpg", "Img3.jpg", "Img4.jpg", "Img5.jpg",
     "Img6.jpg", "Img7.jpg", "Img8.jpg", "Img9.jpg", "Img10.jpg"
-    // Ou links absolutos: "https://i.imgur.com/abc.jpg"
   ];
 
-  // Ajusta tamanho do canvas e (re)cria estrelas
+  // Ajusta tamanho e cria estrelas
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    stars = [];
-    for (let i = 0; i < MIN_STARS; i++) {
-      stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        size: Math.random() * 2.2 + 0.2,
-        speed: Math.random() * 0.6 + 0.05,
-        alpha: Math.random()
-      });
-    }
-    // se já houver items (imagens) reposiciona dentro da nova tela
+    stars = Array.from({ length: MIN_STARS }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      size: Math.random() * 2.2 + 0.2,
+      speed: Math.random() * 0.5 + 0.05,
+      alpha: Math.random()
+    }));
     items.forEach(it => {
       it.x = Math.random() * Math.max(w - it.size, 0);
       it.y = h + Math.random() * h;
     });
   }
 
-  // Preload de imagens (retorna Promise que resolve com resultados)
-  function preloadAll(srcList) {
-    const promises = srcList.map(src => new Promise(resolve => {
+  // Carrega uma imagem individualmente e adiciona quando pronta
+  function loadImage(src) {
+    return new Promise(resolve => {
       const img = new Image();
-      // Se for link externo, tente setar crossOrigin — pode falhar se o host bloquear
       if (/^https?:\/\//i.test(src)) img.crossOrigin = 'anonymous';
       img.onload = () => resolve({ ok: true, src, img });
-      img.onerror = (e) => resolve({ ok: false, src, err: e });
+      img.onerror = e => resolve({ ok: false, src, err: e });
       img.src = src;
-    }));
-    return Promise.all(promises);
+    });
   }
 
-  // Desenha fundo gradiente e estrelas
+  // Fundo e estrelas
   function drawStars() {
-    // Fundo
     const g = ctx.createLinearGradient(0, 0, w, h);
     g.addColorStop(0, '#3a006a');
     g.addColorStop(1, '#140028');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
-    // Estrelas
+    ctx.globalCompositeOperation = 'lighter';
     for (const s of stars) {
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
@@ -67,12 +59,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fill();
       s.y -= s.speed;
       if (s.y < -5) s.y = h + 5;
-      // pulsar
       s.alpha = 0.4 + 0.6 * Math.abs(Math.sin((Date.now() * 0.001) + s.x));
     }
+    ctx.globalCompositeOperation = 'source-over';
   }
 
-  // Desenha imagens; se item.img for null desenha um placeholder
+  // Desenha imagens
   function drawItems() {
     for (const it of items) {
       ctx.save();
@@ -80,18 +72,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (it.img) {
         ctx.drawImage(it.img, it.x, it.y, it.size, it.size);
       } else {
-        // placeholder (coração estilizado)
-        ctx.fillStyle = it.color || 'rgba(255,255,255,0.12)';
+        ctx.fillStyle = it.color || 'rgba(255,255,255,0.1)';
         roundRect(ctx, it.x, it.y, it.size, it.size, 12, true, false);
-        ctx.fillStyle = 'rgba(255,255,255,0.8)';
-        ctx.font = `${Math.max(12, it.size * 0.12)}px sans-serif`;
-        ctx.fillText('Foto', it.x + it.size * 0.12, it.y + it.size * 0.6);
       }
       ctx.restore();
 
-      // movimento para cima
       it.y -= it.speed;
-      // quando sair do topo, reaparece embaixo
       if (it.y + it.size < -10) {
         it.y = h + Math.random() * h;
         it.x = Math.random() * Math.max(w - it.size, 1);
@@ -99,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Desenhinho util: rect arredondado
+  // Desenho de retângulo arredondado
   function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
     if (typeof stroke === 'undefined') stroke = true;
     if (typeof radius === 'undefined') radius = 5;
@@ -119,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stroke) ctx.stroke();
   }
 
-  // Loop principal
+  // Loop de animação
   function animate() {
     ctx.clearRect(0, 0, w, h);
     drawStars();
@@ -127,55 +113,32 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animate);
   }
 
-  // --- Início: preload + setup ---
-  // 1) ajusta canvas tamanho agora
+  // Início
   resize();
-  // 2) start do loop de animação (estrelas já vão aparecer)
   animate();
 
-  // 3) preload imagens; quando terminar, cria items com img ou placeholder
-  preloadAll(imageSources).then(results => {
-    let loadedCount = 0;
-    results.forEach(r => {
+  // Carregamento progressivo de imagens
+  imageSources.forEach(src => {
+    loadImage(src).then(r => {
       if (r.ok && r.img) {
-        loadedCount++;
-        // normaliza tamanho ao carregado (mantém quadrado)
         const size = Math.min(140, 80 + Math.random() * 70);
         items.push({
           img: r.img,
           x: Math.random() * Math.max(w - size, 1),
           y: h + Math.random() * h,
           size,
-          speed: 0.2 + Math.random() * 0.6,
-          opacity: 0.9
+          speed: 0.25 + Math.random() * 0.5,
+          opacity: 0.95
         });
       } else {
         console.warn('Falha ao carregar imagem:', r.src);
       }
     });
-
-    if (loadedCount === 0) {
-      console.warn('Nenhuma imagem carregou. Verifique caminhos/nomes/CORS. Mostrando placeholders.');
-      // cria placeholders visuais para testar
-      for (let i = 0; i < Math.min(8, imageSources.length); i++) {
-        const size = 90 + Math.random() * 60;
-        items.push({
-          img: null,
-          x: Math.random() * Math.max(w - size, 1),
-          y: h + Math.random() * h,
-          size,
-          speed: 0.25 + Math.random() * 0.5,
-          opacity: 0.6,
-          color: `rgba(255,255,255,0.06)`
-        });
-      }
-    }
   });
 
-  // eventos
   window.addEventListener('resize', resize);
 
-  // botão "não" que foge (mantive)
+  // Botão "não"
   const nao = document.getElementById('nao');
   if (nao) {
     nao.addEventListener('mouseover', () => {
@@ -187,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // música de fundo (mantém)
+  // Música de fundo
   const music = document.getElementById('bgMusic');
   if (music) {
     music.volume = 0.3;
@@ -195,15 +158,15 @@ document.addEventListener('DOMContentLoaded', () => {
       music.play().catch(() => {});
     }, { once: true });
   }
+});
 
-}); 
-// === Botão “Sim 💜” que abre o link do Canva ===
+// Botão “Sim 💜”
 const sim = document.getElementById('sim');
 if (sim) {
   sim.addEventListener('click', () => {
     window.open(
       "https://www.canva.com/design/DAGzp_OjxMA/x55MeMC0iEudZRJdWMjkfg/edit?utm_content=DAGzp_OjxMA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
-      "_blank" // abre em nova aba
+      "_blank"
     );
   });
 }
