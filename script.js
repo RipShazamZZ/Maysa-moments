@@ -106,3 +106,12 @@ music.volume = 0.3;
 document.addEventListener('click', () => {
   music.play().catch(() => {});
 }, { once: true });
+// === Botão “Sim 💜” que abre o link ===
+const sim = document.getElementById('sim');
+sim.addEventListener('click', (event) => {
+  event.preventDefault(); // evita travar o redirecionamento se o botão estiver dentro de um <a>
+  window.open(
+    "https://www.canva.com/design/DAGzp_OjxMA/x55MeMC0iEudZRJdWMjkfg/edit?utm_content=DAGzp_OjxMA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
+    "_blank" // abre em nova aba
+  );
+});
