@@ -1,4 +1,4 @@
-m/* Reset */
+/* Reset */
 * {
   margin: 0;
   padding: 0;
@@ -106,4 +106,30 @@ h1 {
 .button:hover {
   transform: scale(1.1);
   box-shadow: 0 0 25px rgba(255, 160, 255, 0.5);
+}
+
+/* --- Correção das imagens flutuantes --- */
+img {
+  position: absolute;
+  border-radius: 10px;
+  width: 110px;        /* tamanho padrão das imagens */
+  height: 110px;
+  object-fit: cover;   /* preenche sem deformar */
+  object-position: center; /* centraliza o corte */
+  box-shadow: 0 0 15px rgba(255, 200, 255, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito suave ao passar o mouse */
+img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 200, 255, 0.6);
+}
+
+/* Caso alguma imagem precise mostrar tudo (sem cortar nada),
+   adicione a classe "contain" nela no HTML:
+   <img src="..." class="contain"> */
+.contain {
+  object-fit: contain;
+  background-color: rgba(255,255,255,0.05);
 }
