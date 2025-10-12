@@ -1,4 +1,4 @@
-/* Reset */
+m/* Reset */
 * {
   margin: 0;
   padding: 0;
@@ -39,7 +39,7 @@ body {
 /* Títulos com brilho */
 h1 {
   font-family: 'Dancing Script', cursive;
-  font-size: clamp(20px, 4vw, 34px);
+  font-size: 29px;
   font-weight: 400;
   margin-bottom: 10px;
   color: #f6d0ff;
