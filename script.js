@@ -1,4 +1,4 @@
-  // script.js
+// script.js
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('stars');
   if (!canvas) return console.error('Canvas #stars não encontrado');
@@ -138,12 +138,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('resize', resize);
 
-  // Botão "não"
+  // Botão "não" — agora sem sumir da tela
   const nao = document.getElementById('nao');
   if (nao) {
     nao.addEventListener('mouseover', () => {
-      const x = Math.random() * (window.innerWidth - 120);
-      const y = Math.random() * (window.innerHeight - 80);
+      const buttonWidth = nao.offsetWidth;
+      const buttonHeight = nao.offsetHeight;
+      const maxX = window.innerWidth - buttonWidth - 20;
+      const maxY = window.innerHeight - buttonHeight - 20;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
       nao.style.position = 'absolute';
       nao.style.left = `${x}px`;
       nao.style.top = `${y}px`;
@@ -169,4 +174,4 @@ if (sim) {
       "_blank"
     );
   });
-  }
+}
