@@ -155,15 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Música de fundo
-  const music = document.getElementById('bgMusic');
-  if (music) {
-    music.volume = 0.3;
-    document.addEventListener('click', () => {
-      music.play().catch(() => {});
-    }, { once: true });
-  }
-});
 
 // Botão “Sim 💜”
 const sim = document.getElementById('sim');
